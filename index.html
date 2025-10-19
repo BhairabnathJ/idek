@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP PLATFORM - Unity Provisions Hub</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UP PLATFORM</h1>
+                    <span class="tagline">Unity Provisions Hub</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-item active">
+                        <span class="nav-icon">🏠</span>
+                        Dashboard
+                    </a>
+                    <a href="pages/hr-management.html" class="nav-item">
+                        <span class="nav-icon">👥</span>
+                        HR Management
+                    </a>
+                    <a href="pages/time-tracking.html" class="nav-item">
+                        <span class="nav-icon">⏰</span>
+                        Time Tracking
+                    </a>
+                    <a href="pages/project-management.html" class="nav-item">
+                        <span class="nav-icon">📋</span>
+                        Project Management
+                    </a>
+                    <a href="pages/file-database.html" class="nav-item">
+                        <span class="nav-icon">📁</span>
+                        File Database
+                    </a>
+                </nav>
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <span>UP</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <p>Welcome to your Unity Provisions hub</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card quick-access">
+                        <h3>Quick Access</h3>
+                        <div class="quick-links">
+                            <a href="pages/hr-management.html" class="quick-link">
+                                <span class="icon">👥</span>
+                                <span class="label">HR Management</span>
+                            </a>
+                            <a href="pages/time-tracking.html" class="quick-link">
+                                <span class="icon">⏰</span>
+                                <span class="label">Clock In/Out</span>
+                            </a>
+                            <a href="pages/project-management.html" class="quick-link">
+                                <span class="icon">📋</span>
+                                <span class="label">My Projects</span>
+                            </a>
+                            <a href="pages/file-database.html" class="quick-link">
+                                <span class="icon">📁</span>
+                                <span class="label">Company Files</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-icon">📋</span>
+                                <div class="activity-content">
+                                    <p>New project "Q4 Marketing Campaign" created</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">⏰</span>
+                                <div class="activity-content">
+                                    <p>John Smith clocked in</p>
+                                    <span class="activity-time">4 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">📁</span>
+                                <div class="activity-content">
+                                    <p>New file uploaded to Marketing folder</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stats">
+                        <h3>Quick Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">Active Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Team Members</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Volunteers Today</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">156</span>
+                                <span class="stat-label">Files Synced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="src/scripts/main.js"></script>
+</body>
+</html>

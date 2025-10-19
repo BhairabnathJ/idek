@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management - UP PLATFORM</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <link rel="stylesheet" href="../src/styles/pm.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app pm-app">
+        <!-- PM Header -->
+        <header class="pm-header">
+            <div class="pm-header-content">
+                <div class="pm-logo">
+                    <a href="../index.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <h1>UP PROJECT HUB</h1>
+                    <span class="pm-tagline">Unity Provisions Project Management</span>
+                </div>
+                
+                <div class="pm-nav">
+                    <button class="pm-nav-item active" data-view="dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        Dashboard
+                    </button>
+                    <button class="pm-nav-item" data-view="projects">
+                        <i class="fas fa-folder-open"></i>
+                        Projects
+                    </button>
+                    <button class="pm-nav-item" data-view="kanban">
+                        <i class="fas fa-columns"></i>
+                        Kanban
+                    </button>
+                    <button class="pm-nav-item" data-view="timeline">
+                        <i class="fas fa-chart-gantt"></i>
+                        Timeline
+                    </button>
+                    <button class="pm-nav-item" data-view="calendar">
+                        <i class="fas fa-calendar"></i>
+                        Calendar
+                    </button>
+                    <button class="pm-nav-item" data-view="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </button>
+                </div>
+
+                <div class="pm-actions">
+                    <button class="btn-primary" onclick="showCreateProjectModal()">
+                        <i class="fas fa-plus"></i>
+                        New Project
+                    </button>
+                    <div class="pm-profile">
+                        <div class="profile-avatar">UP</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PM Main Content -->
+        <main class="pm-main">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="pm-view active">
+                <div class="dashboard-header">
+                    <h2>Project Dashboard</h2>
+                    <p>Overview of all your projects and tasks</p>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card primary clickable" onclick="navigateToProjects('active')">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-projects">8</h3>
+                            <p>Active Projects</p>
+                        </div>
+                        <div class="stat-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card success clickable" onclick="navigateToTasks('open')">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-tasks">47</h3>
+                            <p>Open Tasks</p>
+                        </div>
+                        <div class="stat-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card warning clickable" onclick="navigateToTasks('overdue')">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="overdue-tasks">3</h3>
+                            <p>Overdue</p>
+                        </div>
+                        <div class="stat-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card info clickable" onclick="navigateToTeam()">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="team-members">12</h3>
+                            <p>Team Members</p>
+                        </div>
+                        <div class="stat-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Recent Projects -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>Recent Projects</h3>
+                            <a href="#" onclick="switchView('projects')" class="view-all">View All</a>
+                        </div>
+                        <div class="project-cards">
+                            <div class="project-card" data-status="active">
+                                <div class="project-header">
+                                    <h4>Product Launch Q1</h4>
+                                    <div class="project-status active">Active</div>
+                                </div>
+                                <p class="project-description">New nutrition product launch campaign</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="progress-text">75%</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="team-avatar">SM</div>
+                                        <div class="team-avatar">MJ</div>
+                                        <div class="team-avatar">+3</div>
+                                    </div>
+                                    <div class="project-due">Due: Mar 15</div>
+                                </div>
+                            </div>
+
+                            <div class="project-card" data-status="active">
+                                <div class="project-header">
+                                    <h4>Website Redesign</h4>
+                                    <div class="project-status active">Active</div>
+                                </div>
+                                <p class="project-description">Company website overhaul and modernization</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="progress-text">45%</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="team-avatar">EW</div>
+                                        <div class="team-avatar">AR</div>
+                                    </div>
+                                    <div class="project-due">Due: Apr 1</div>
+                                </div>
+                            </div>
+
+                            <div class="project-card" data-status="planning">
+                                <div class="project-header">
+                                    <h4>Community Outreach Program</h4>
+                                    <div class="project-status planning">Planning</div>
+                                </div>
+                                <p class="project-description">Expand community engagement initiatives</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 20%"></div>
+                                    </div>
+                                    <span class="progress-text">20%</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="team-avatar">TH</div>
+                                        <div class="team-avatar">MC</div>
+                                    </div>
+                                    <div class="project-due">Due: May 30</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Tasks -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>My Tasks</h3>
+                            <a href="#" onclick="switchView('kanban')" class="view-all">View Board</a>
+                        </div>
+                        <div class="task-list">
+                            <div class="task-item priority-high">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-1">
+                                    <label for="task-1"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h5>Finalize product packaging design</h5>
+                                    <p>Product Launch Q1</p>
+                                    <div class="task-meta">
+                                        <span class="task-priority high">High</span>
+                                        <span class="task-due">Due Today</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="task-item priority-medium">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-2">
+                                    <label for="task-2"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h5>Review website wireframes</h5>
+                                    <p>Website Redesign</p>
+                                    <div class="task-meta">
+                                        <span class="task-priority medium">Medium</span>
+                                        <span class="task-due">Due Tomorrow</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="task-item priority-low">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-3">
+                                    <label for="task-3"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h5>Update team meeting notes</h5>
+                                    <p>Community Outreach Program</p>
+                                    <div class="task-meta">
+                                        <span class="task-priority low">Low</span>
+                                        <span class="task-due">Due Mar 20</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="task-item completed">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-4" checked>
+                                    <label for="task-4"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h5>Research competitor products</h5>
+                                    <p>Product Launch Q1</p>
+                                    <div class="task-meta">
+                                        <span class="task-priority medium">Medium</span>
+                                        <span class="task-due">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Activity -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>Team Activity</h3>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-avatar">SM</div>
+                                <div class="activity-content">
+                                    <p><strong>Sarah Miller</strong> completed task "Market research analysis"</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-avatar">MJ</div>
+                                <div class="activity-content">
+                                    <p><strong>Michael Johnson</strong> created new project "Summer Campaign"</p>
+                                    <span class="activity-time">4 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-avatar">EW</div>
+                                <div class="activity-content">
+                                    <p><strong>Emily Wilson</strong> commented on "Website Redesign"</p>
+                                    <span class="activity-time">6 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Deadlines -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>Upcoming Deadlines</h3>
+                            <a href="#" onclick="switchView('calendar')" class="view-all">View Calendar</a>
+                        </div>
+                        <div class="deadline-list">
+                            <div class="deadline-item urgent">
+                                <div class="deadline-date">
+                                    <span class="date-day">15</span>
+                                    <span class="date-month">Mar</span>
+                                </div>
+                                <div class="deadline-content">
+                                    <h5>Product Launch Q1</h5>
+                                    <p>Final presentation to stakeholders</p>
+                                    <span class="deadline-status urgent">Due Today</span>
+                                </div>
+                            </div>
+                            <div class="deadline-item warning">
+                                <div class="deadline-date">
+                                    <span class="date-day">18</span>
+                                    <span class="date-month">Mar</span>
+                                </div>
+                                <div class="deadline-content">
+                                    <h5>Website Redesign</h5>
+                                    <p>Design review meeting</p>
+                                    <span class="deadline-status warning">3 days</span>
+                                </div>
+                            </div>
+                            <div class="deadline-item normal">
+                                <div class="deadline-date">
+                                    <span class="date-day">25</span>
+                                    <span class="date-month">Mar</span>
+                                </div>
+                                <div class="deadline-content">
+                                    <h5>Q1 Marketing Report</h5>
+                                    <p>Submit quarterly analysis</p>
+                                    <span class="deadline-status normal">10 days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects View -->
+            <div id="projects" class="pm-view">
+                <div class="projects-header">
+                    <h2>All Projects</h2>
+                    <div class="projects-controls">
+                        <div class="search-filter">
+                            <input type="text" placeholder="Search projects..." class="search-input">
+                            <select class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="planning">Planning</option>
+                                <option value="completed">Completed</option>
+                                <option value="on-hold">On Hold</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="showCreateProjectModal()">
+                            <i class="fas fa-plus"></i>
+                            New Project
+                        </button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card large clickable-project" data-status="active" data-project-id="product-launch-q1" onclick="openProjectWorkspace('product-launch-q1', 'Product Launch Q1')">
+                        <div class="project-header">
+                            <h4>Product Launch Q1</h4>
+                            <div class="project-actions" onclick="event.stopPropagation()">
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                                <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-status-bar">
+                            <div class="project-status active">Active</div>
+                            <div class="project-priority high">High Priority</div>
+                        </div>
+                        <p class="project-description">Launch our new nutrition product line with comprehensive marketing campaign and distribution strategy.</p>
+                        
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Progress</span>
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="progress-text">75%</span>
+                                </div>
+                            </div>
+                            <div class="metric-row">
+                                <div class="metric">
+                                    <span class="metric-label">Tasks</span>
+                                    <span class="metric-value">18/24</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Days Left</span>
+                                    <span class="metric-value">5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-team-extended">
+                            <div class="team-section">
+                                <span class="team-label">Team</span>
+                                <div class="team-avatars">
+                                    <div class="team-avatar" title="Sarah Miller">SM</div>
+                                    <div class="team-avatar" title="Michael Johnson">MJ</div>
+                                    <div class="team-avatar" title="Emily Wilson">EW</div>
+                                    <div class="team-avatar more">+2</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-footer">
+                            <div class="project-tags">
+                                <span class="tag marketing">Marketing</span>
+                                <span class="tag product">Product</span>
+                            </div>
+                            <div class="project-due">Due: Mar 15, 2024</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional project cards would be generated dynamically -->
+                    <div class="project-card large clickable-project" data-status="active" data-project-id="website-redesign" onclick="openProjectWorkspace('website-redesign', 'Website Redesign')">
+                        <div class="project-header">
+                            <h4>Website Redesign</h4>
+                            <div class="project-actions" onclick="event.stopPropagation()">
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                                <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-status-bar">
+                            <div class="project-status active">Active</div>
+                            <div class="project-priority medium">Medium Priority</div>
+                        </div>
+                        <p class="project-description">Complete overhaul of company website with modern design and improved user experience.</p>
+                        
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Progress</span>
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="progress-text">45%</span>
+                                </div>
+                            </div>
+                            <div class="metric-row">
+                                <div class="metric">
+                                    <span class="metric-label">Tasks</span>
+                                    <span class="metric-value">9/20</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Days Left</span>
+                                    <span class="metric-value">17</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-team-extended">
+                            <div class="team-section">
+                                <span class="team-label">Team</span>
+                                <div class="team-avatars">
+                                    <div class="team-avatar" title="Emily Wilson">EW</div>
+                                    <div class="team-avatar" title="Alex Rodriguez">AR</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-footer">
+                            <div class="project-tags">
+                                <span class="tag tech">Technology</span>
+                                <span class="tag design">Design</span>
+                            </div>
+                            <div class="project-due">Due: Apr 1, 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanban View -->
+            <div id="kanban" class="pm-view">
+                <div class="kanban-header">
+                    <h2>Kanban Board</h2>
+                    <div class="kanban-controls">
+                        <select class="project-selector">
+                            <option value="all">All Projects</option>
+                            <option value="product-launch">Product Launch Q1</option>
+                            <option value="website-redesign">Website Redesign</option>
+                            <option value="community-outreach">Community Outreach</option>
+                        </select>
+                        <button class="btn-secondary" onclick="showAddTaskModal()">
+                            <i class="fas fa-plus"></i>
+                            Add Task
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kanban-board" id="kanban-board">
+                    <div class="kanban-column" data-status="backlog">
+                        <div class="column-header">
+                            <h3>Backlog</h3>
+                            <span class="task-count">4</span>
+                        </div>
+                        <div class="column-content" id="backlog-tasks">
+                            <div class="kanban-task" draggable="true" data-task-id="1">
+                                <div class="task-header">
+                                    <div class="task-priority high"></div>
+                                    <div class="task-id">#PLQ1-01</div>
+                                </div>
+                                <h4 class="task-title">Market Research Analysis</h4>
+                                <p class="task-description">Conduct comprehensive market analysis for new product launch</p>
+                                <div class="task-tags">
+                                    <span class="tag research">Research</span>
+                                </div>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">SM</div>
+                                    </div>
+                                    <div class="task-due">Mar 20</div>
+                                </div>
+                            </div>
+
+                            <div class="kanban-task" draggable="true" data-task-id="2">
+                                <div class="task-header">
+                                    <div class="task-priority medium"></div>
+                                    <div class="task-id">#WR-05</div>
+                                </div>
+                                <h4 class="task-title">Content Migration</h4>
+                                <p class="task-description">Migrate existing content to new website structure</p>
+                                <div class="task-tags">
+                                    <span class="tag content">Content</span>
+                                </div>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">EW</div>
+                                    </div>
+                                    <div class="task-due">Apr 5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="todo">
+                        <div class="column-header">
+                            <h3>To Do</h3>
+                            <span class="task-count">6</span>
+                        </div>
+                        <div class="column-content" id="todo-tasks">
+                            <div class="kanban-task" draggable="true" data-task-id="3">
+                                <div class="task-header">
+                                    <div class="task-priority high"></div>
+                                    <div class="task-id">#PLQ1-03</div>
+                                </div>
+                                <h4 class="task-title">Packaging Design</h4>
+                                <p class="task-description">Finalize product packaging design and get approval</p>
+                                <div class="task-tags">
+                                    <span class="tag design">Design</span>
+                                    <span class="tag urgent">Urgent</span>
+                                </div>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">MJ</div>
+                                    </div>
+                                    <div class="task-due">Today</div>
+                                </div>
+                            </div>
+
+                            <div class="kanban-task" draggable="true" data-task-id="4">
+                                <div class="task-header">
+                                    <div class="task-priority medium"></div>
+                                    <div class="task-id">#WR-02</div>
+                                </div>
+                                <h4 class="task-title">Wireframe Review</h4>
+                                <p class="task-description">Review and approve website wireframes</p>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">AR</div>
+                                    </div>
+                                    <div class="task-due">Tomorrow</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="in-progress">
+                        <div class="column-header">
+                            <h3>In Progress</h3>
+                            <span class="task-count">3</span>
+                        </div>
+                        <div class="column-content" id="in-progress-tasks">
+                            <div class="kanban-task" draggable="true" data-task-id="5">
+                                <div class="task-header">
+                                    <div class="task-priority high"></div>
+                                    <div class="task-id">#PLQ1-02</div>
+                                </div>
+                                <h4 class="task-title">Marketing Campaign</h4>
+                                <p class="task-description">Develop comprehensive marketing strategy</p>
+                                <div class="task-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span class="progress-text">60%</span>
+                                </div>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">SM</div>
+                                        <div class="assignee-avatar">EW</div>
+                                    </div>
+                                    <div class="task-due">Mar 18</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="review">
+                        <div class="column-header">
+                            <h3>Review</h3>
+                            <span class="task-count">2</span>
+                        </div>
+                        <div class="column-content" id="review-tasks">
+                            <div class="kanban-task" draggable="true" data-task-id="6">
+                                <div class="task-header">
+                                    <div class="task-priority low"></div>
+                                    <div class="task-id">#PLQ1-04</div>
+                                </div>
+                                <h4 class="task-title">Competitor Analysis</h4>
+                                <p class="task-description">Complete competitor product analysis report</p>
+                                <div class="task-tags">
+                                    <span class="tag review">Pending Review</span>
+                                </div>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">MJ</div>
+                                    </div>
+                                    <div class="task-due">Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kanban-column" data-status="done">
+                        <div class="column-header">
+                            <h3>Done</h3>
+                            <span class="task-count">8</span>
+                        </div>
+                        <div class="column-content" id="done-tasks">
+                            <div class="kanban-task completed" draggable="true" data-task-id="7">
+                                <div class="task-header">
+                                    <div class="task-priority medium"></div>
+                                    <div class="task-id">#PLQ1-00</div>
+                                </div>
+                                <h4 class="task-title">Project Kickoff</h4>
+                                <p class="task-description">Initial project setup and team alignment</p>
+                                <div class="task-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">SM</div>
+                                    </div>
+                                    <div class="task-due">Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline View -->
+            <div id="timeline" class="pm-view">
+                <div class="timeline-header">
+                    <h2>Project Timeline</h2>
+                    <div class="timeline-controls">
+                        <select class="project-selector">
+                            <option value="all">All Projects</option>
+                            <option value="product-launch">Product Launch Q1</option>
+                            <option value="website-redesign">Website Redesign</option>
+                        </select>
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="month">Month</button>
+                            <button class="view-btn" data-view="quarter">Quarter</button>
+                            <button class="view-btn" data-view="year">Year</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gantt-container">
+                    <div class="gantt-sidebar">
+                        <div class="gantt-task-list">
+                            <div class="gantt-task-item">
+                                <div class="task-info">
+                                    <h4>Product Launch Q1</h4>
+                                    <p>Main project timeline</p>
+                                </div>
+                            </div>
+                            <div class="gantt-task-item subtask">
+                                <div class="task-info">
+                                    <h5>Market Research</h5>
+                                    <p>Research phase</p>
+                                </div>
+                            </div>
+                            <div class="gantt-task-item subtask">
+                                <div class="task-info">
+                                    <h5>Product Development</h5>
+                                    <p>Development phase</p>
+                                </div>
+                            </div>
+                            <div class="gantt-task-item subtask">
+                                <div class="task-info">
+                                    <h5>Marketing Campaign</h5>
+                                    <p>Marketing execution</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gantt-chart">
+                        <div class="gantt-header">
+                            <div class="gantt-date-header">
+                                <div class="date-cell">Feb 15</div>
+                                <div class="date-cell">Feb 22</div>
+                                <div class="date-cell">Mar 1</div>
+                                <div class="date-cell">Mar 8</div>
+                                <div class="date-cell">Mar 15</div>
+                                <div class="date-cell">Mar 22</div>
+                                <div class="date-cell">Mar 29</div>
+                            </div>
+                        </div>
+                        <div class="gantt-body">
+                            <div class="gantt-row">
+                                <div class="gantt-bar project-bar" style="left: 0%; width: 100%;"></div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-bar task-bar completed" style="left: 0%; width: 30%;"></div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-bar task-bar in-progress" style="left: 25%; width: 40%;"></div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-bar task-bar upcoming" style="left: 60%; width: 40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar" class="pm-view">
+                <div class="calendar-header">
+                    <h2>Project Calendar</h2>
+                    <div class="calendar-controls">
+                        <button class="btn-secondary" onclick="previousMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="calendar-month-year">March 2024</h3>
+                        <button class="btn-secondary" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn-primary" onclick="showAddEventModal()">
+                            <i class="fas fa-plus"></i>
+                            Add Event
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid">
+                        <div class="calendar-header-row">
+                            <div class="calendar-header-cell">Sun</div>
+                            <div class="calendar-header-cell">Mon</div>
+                            <div class="calendar-header-cell">Tue</div>
+                            <div class="calendar-header-cell">Wed</div>
+                            <div class="calendar-header-cell">Thu</div>
+                            <div class="calendar-header-cell">Fri</div>
+                            <div class="calendar-header-cell">Sat</div>
+                        </div>
+                        <div class="calendar-body" id="calendar-body">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="reports" class="pm-view">
+                <div class="reports-header">
+                    <h2>Project Reports</h2>
+                    <div class="reports-controls">
+                        <select class="report-selector">
+                            <option value="overview">Project Overview</option>
+                            <option value="productivity">Team Productivity</option>
+                            <option value="timeline">Timeline Analysis</option>
+                            <option value="budget">Budget Tracking</option>
+                        </select>
+                        <button class="btn-primary">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reports-dashboard">
+                    <div class="report-charts">
+                        <div class="chart-container">
+                            <h3>Project Completion Rate</h3>
+                            <div class="chart-placeholder">
+                                <div class="chart-circle">
+                                    <span class="chart-percentage">78%</span>
+                                </div>
+                                <p>Overall completion rate across all projects</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>Task Distribution</h3>
+                            <div class="chart-placeholder">
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height: 60%;" data-label="To Do"></div>
+                                    <div class="chart-bar" style="height: 40%;" data-label="In Progress"></div>
+                                    <div class="chart-bar" style="height: 80%;" data-label="Done"></div>
+                                    <div class="chart-bar" style="height: 20%;" data-label="Review"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-metrics">
+                        <div class="metric-card">
+                            <h4>Average Project Duration</h4>
+                            <div class="metric-value">6.2 weeks</div>
+                            <div class="metric-change positive">+12% from last quarter</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Task Completion Rate</h4>
+                            <div class="metric-value">94.2%</div>
+                            <div class="metric-change positive">+5% from last month</div>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Team Utilization</h4>
+                            <div class="metric-value">87%</div>
+                            <div class="metric-change neutral">Same as last month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Individual Project Workspace -->
+            <div id="project-workspace" class="pm-view">
+                <div class="project-workspace-header">
+                    <div class="workspace-breadcrumb">
+                        <button class="breadcrumb-btn" onclick="switchView('projects')">
+                            <i class="fas fa-arrow-left"></i>
+                            Projects
+                        </button>
+                        <span class="breadcrumb-separator">/</span>
+                        <h2 id="workspace-project-name">Product Launch Q1</h2>
+                    </div>
+                    
+                    <div class="workspace-actions">
+                        <button class="btn-secondary" onclick="showProjectSettingsModal()">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </button>
+                        <button class="btn-primary" onclick="showCreateTaskModal()">
+                            <i class="fas fa-plus"></i>
+                            Add Task
+                        </button>
+                    </div>
+                </div>
+
+                <div class="project-workspace-nav">
+                    <button class="workspace-nav-item active" data-workspace-view="overview">
+                        <i class="fas fa-chart-pie"></i>
+                        Overview
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="board">
+                        <i class="fas fa-columns"></i>
+                        Board
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="list">
+                        <i class="fas fa-list"></i>
+                        List
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="timeline">
+                        <i class="fas fa-chart-gantt"></i>
+                        Timeline
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="calendar">
+                        <i class="fas fa-calendar"></i>
+                        Calendar
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="pages">
+                        <i class="fas fa-file-alt"></i>
+                        Pages
+                    </button>
+                    <button class="workspace-nav-item" data-workspace-view="files">
+                        <i class="fas fa-folder"></i>
+                        Files
+                    </button>
+                </div>
+
+                <!-- Project Overview -->
+                <div id="workspace-overview" class="workspace-view active">
+                    <div class="project-overview-grid">
+                        <div class="project-info-card">
+                            <div class="project-status-header">
+                                <div class="project-status-badge active">Active</div>
+                                <div class="project-priority-badge high">High Priority</div>
+                            </div>
+                            <h3>Project Information</h3>
+                            <div class="project-meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">Duration</span>
+                                    <span class="meta-value">Feb 1 - Mar 15, 2024</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Progress</span>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span class="progress-text">75%</span>
+                                    </div>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Project Lead</span>
+                                    <div class="assignee-info">
+                                        <div class="assignee-avatar">SM</div>
+                                        <span class="assignee-name">Sarah Miller</span>
+                                    </div>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Team Size</span>
+                                    <span class="meta-value">5 members</span>
+                                </div>
+                            </div>
+                            <div class="project-description">
+                                <h4>Description</h4>
+                                <p>Launch our new nutrition product line with comprehensive marketing campaign and distribution strategy. This project includes market research, product development, packaging design, and go-to-market execution.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-stats-grid">
+                            <div class="workspace-stat-card">
+                                <div class="stat-icon-wrapper primary">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>18/24</h4>
+                                    <p>Tasks Completed</p>
+                                </div>
+                            </div>
+                            <div class="workspace-stat-card">
+                                <div class="stat-icon-wrapper success">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>5 days</h4>
+                                    <p>Time Remaining</p>
+                                </div>
+                            </div>
+                            <div class="workspace-stat-card">
+                                <div class="stat-icon-wrapper warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-details">
+                                    <h4>2</h4>
+                                    <p>Blocked Tasks</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-team-card">
+                            <h3>Team Members</h3>
+                            <div class="team-members-list">
+                                <div class="team-member-item">
+                                    <div class="member-avatar">SM</div>
+                                    <div class="member-info">
+                                        <h5>Sarah Miller</h5>
+                                        <p>Project Lead</p>
+                                    </div>
+                                    <div class="member-workload">
+                                        <span class="workload-indicator high">8 tasks</span>
+                                    </div>
+                                </div>
+                                <div class="team-member-item">
+                                    <div class="member-avatar">MJ</div>
+                                    <div class="member-info">
+                                        <h5>Michael Johnson</h5>
+                                        <p>Program Manager</p>
+                                    </div>
+                                    <div class="member-workload">
+                                        <span class="workload-indicator medium">5 tasks</span>
+                                    </div>
+                                </div>
+                                <div class="team-member-item">
+                                    <div class="member-avatar">EW</div>
+                                    <div class="member-info">
+                                        <h5>Emily Wilson</h5>
+                                        <p>Marketing Coordinator</p>
+                                    </div>
+                                    <div class="member-workload">
+                                        <span class="workload-indicator low">3 tasks</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity-card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-timeline">
+                                <div class="activity-timeline-item">
+                                    <div class="activity-dot"></div>
+                                    <div class="activity-content">
+                                        <p><strong>Michael Johnson</strong> completed "Packaging Design Review"</p>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-timeline-item">
+                                    <div class="activity-dot"></div>
+                                    <div class="activity-content">
+                                        <p><strong>Sarah Miller</strong> updated project timeline</p>
+                                        <span class="activity-time">4 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-timeline-item">
+                                    <div class="activity-dot"></div>
+                                    <div class="activity-content">
+                                        <p><strong>Emily Wilson</strong> added 3 new tasks</p>
+                                        <span class="activity-time">1 day ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Board (Individual Kanban) -->
+                <div id="workspace-board" class="workspace-view">
+                    <div class="workspace-kanban-board" id="workspace-kanban">
+                        <div class="kanban-column" data-status="backlog">
+                            <div class="column-header">
+                                <h3>Backlog</h3>
+                                <span class="task-count">2</span>
+                                <div class="column-actions">
+                                    <button class="column-action-btn" onclick="showAddTaskModal('backlog')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="column-content">
+                                <div class="kanban-task" draggable="true" data-task-id="pl-8">
+                                    <div class="task-header">
+                                        <div class="task-priority medium"></div>
+                                        <div class="task-id">#PLQ1-08</div>
+                                    </div>
+                                    <h4 class="task-title">Distribution Channel Setup</h4>
+                                    <p class="task-description">Establish distribution partnerships and logistics</p>
+                                    <div class="task-tags">
+                                        <span class="tag operations">Operations</span>
+                                    </div>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">MJ</div>
+                                        </div>
+                                        <div class="task-due">Mar 25</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="todo">
+                            <div class="column-header">
+                                <h3>To Do</h3>
+                                <span class="task-count">3</span>
+                                <div class="column-actions">
+                                    <button class="column-action-btn" onclick="showAddTaskModal('todo')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="column-content">
+                                <div class="kanban-task" draggable="true" data-task-id="pl-3">
+                                    <div class="task-header">
+                                        <div class="task-priority high"></div>
+                                        <div class="task-id">#PLQ1-03</div>
+                                    </div>
+                                    <h4 class="task-title">Final Packaging Design</h4>
+                                    <p class="task-description">Complete and approve final product packaging</p>
+                                    <div class="task-tags">
+                                        <span class="tag design">Design</span>
+                                        <span class="tag urgent">Urgent</span>
+                                    </div>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">EW</div>
+                                        </div>
+                                        <div class="task-due">Today</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="in-progress">
+                            <div class="column-header">
+                                <h3>In Progress</h3>
+                                <span class="task-count">4</span>
+                                <div class="column-actions">
+                                    <button class="column-action-btn" onclick="showAddTaskModal('in-progress')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="column-content">
+                                <div class="kanban-task" draggable="true" data-task-id="pl-2">
+                                    <div class="task-header">
+                                        <div class="task-priority high"></div>
+                                        <div class="task-id">#PLQ1-02</div>
+                                    </div>
+                                    <h4 class="task-title">Marketing Campaign Development</h4>
+                                    <p class="task-description">Create comprehensive marketing strategy and materials</p>
+                                    <div class="task-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 70%"></div>
+                                        </div>
+                                        <span class="progress-text">70%</span>
+                                    </div>
+                                    <div class="task-footer">
+                                        <div class="task-assignee">
+                                            <div class="assignee-avatar">SM</div>
+                                            <div class="assignee-avatar">EW</div>
+                                        </div>
+                                        <div class="task-due">Mar 18</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="review">
+                            <div class="column-header">
+                                <h3>Review</h3>
+                                <span class="task-count">2</span>
+                                <div class="column-actions">
+                                    <button class="column-action-btn" onclick="showAddTaskModal('review')">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="column-content">
+                                <!-- Review tasks here -->
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="done">
+                            <div class="column-header">
+                                <h3>Done</h3>
+                                <span class="task-count">13</span>
+                                <div class="column-actions">
+                                    <button class="column-action-btn">
+                                        <i class="fas fa-archive"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="column-content">
+                                <!-- Completed tasks here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List View -->
+                <div id="workspace-list" class="workspace-view">
+                    <div class="list-view-header">
+                        <div class="list-controls">
+                            <div class="filter-section">
+                                <button class="filter-btn active" data-filter="all">
+                                    All Tasks <span class="filter-count">24</span>
+                                </button>
+                                <button class="filter-btn" data-filter="todo">
+                                    To Do <span class="filter-count">6</span>
+                                </button>
+                                <button class="filter-btn" data-filter="in-progress">
+                                    In Progress <span class="filter-count">4</span>
+                                </button>
+                                <button class="filter-btn" data-filter="review">
+                                    Review <span class="filter-count">2</span>
+                                </button>
+                                <button class="filter-btn" data-filter="done">
+                                    Done <span class="filter-count">12</span>
+                                </button>
+                            </div>
+                            
+                            <div class="search-and-sort">
+                                <div class="search-container">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="task-search" placeholder="Search tasks...">
+                                </div>
+                                
+                                <div class="sort-dropdown">
+                                    <button class="sort-btn" onclick="toggleSortDropdown()">
+                                        <i class="fas fa-sort"></i>
+                                        Sort
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <div class="sort-menu" id="sort-menu">
+                                        <button class="sort-option" data-sort="due-date">Due Date</button>
+                                        <button class="sort-option" data-sort="priority">Priority</button>
+                                        <button class="sort-option" data-sort="status">Status</button>
+                                        <button class="sort-option" data-sort="assignee">Assignee</button>
+                                        <button class="sort-option" data-sort="created">Created Date</button>
+                                        <button class="sort-option" data-sort="title">Title</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="view-options">
+                                    <button class="view-option-btn active" data-view="table">
+                                        <i class="fas fa-table"></i>
+                                    </button>
+                                    <button class="view-option-btn" data-view="cards">
+                                        <i class="fas fa-th-large"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bulk-actions" id="bulk-actions" style="display: none;">
+                            <div class="bulk-selection">
+                                <span id="selected-count">0 tasks selected</span>
+                                <button class="bulk-clear" onclick="clearSelection()">Clear</button>
+                            </div>
+                            <div class="bulk-operations">
+                                <button class="bulk-btn" onclick="bulkUpdateStatus('todo')">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Move to To Do
+                                </button>
+                                <button class="bulk-btn" onclick="bulkUpdateStatus('in-progress')">
+                                    <i class="fas fa-play"></i>
+                                    Start Progress
+                                </button>
+                                <button class="bulk-btn" onclick="bulkUpdateStatus('done')">
+                                    <i class="fas fa-check"></i>
+                                    Mark Complete
+                                </button>
+                                <button class="bulk-btn" onclick="bulkUpdatePriority('high')">
+                                    <i class="fas fa-exclamation"></i>
+                                    High Priority
+                                </button>
+                                <button class="bulk-btn danger" onclick="bulkDelete()">
+                                    <i class="fas fa-trash"></i>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-view-content">
+                        <!-- Table View -->
+                        <div id="table-view" class="table-container active">
+                            <table class="tasks-table">
+                                <thead>
+                                    <tr>
+                                        <th class="checkbox-column">
+                                            <input type="checkbox" id="select-all" onchange="toggleSelectAll()">
+                                        </th>
+                                        <th class="task-column sortable" data-sort="title">
+                                            Task <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="status-column sortable" data-sort="status">
+                                            Status <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="priority-column sortable" data-sort="priority">
+                                            Priority <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="assignee-column sortable" data-sort="assignee">
+                                            Assignee <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="due-date-column sortable" data-sort="due-date">
+                                            Due Date <i class="fas fa-sort"></i>
+                                        </th>
+                                        <th class="progress-column">Progress</th>
+                                        <th class="actions-column">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-table-body">
+                                    <tr class="task-row" data-task-id="pl-1" data-status="todo" data-priority="high">
+                                        <td class="checkbox-cell">
+                                            <input type="checkbox" class="task-checkbox" data-task-id="pl-1">
+                                        </td>
+                                        <td class="task-cell">
+                                            <div class="task-info">
+                                                <div class="task-title-row">
+                                                    <h5 class="task-title">Final Packaging Design</h5>
+                                                    <span class="task-id">#PLQ1-03</span>
+                                                </div>
+                                                <p class="task-description">Complete and approve final product packaging design</p>
+                                                <div class="task-tags">
+                                                    <span class="tag design">Design</span>
+                                                    <span class="tag urgent">Urgent</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="status-cell">
+                                            <div class="status-badge todo">To Do</div>
+                                        </td>
+                                        <td class="priority-cell">
+                                            <div class="priority-badge high">High</div>
+                                        </td>
+                                        <td class="assignee-cell">
+                                            <div class="assignee-info">
+                                                <div class="assignee-avatar">EW</div>
+                                                <span class="assignee-name">Emily Wilson</span>
+                                            </div>
+                                        </td>
+                                        <td class="due-date-cell">
+                                            <span class="due-date overdue">Today</span>
+                                        </td>
+                                        <td class="progress-cell">
+                                            <div class="progress-indicator">
+                                                <div class="progress-bar small">
+                                                    <div class="progress-fill" style="width: 0%"></div>
+                                                </div>
+                                                <span class="progress-text">0%</span>
+                                            </div>
+                                        </td>
+                                        <td class="actions-cell">
+                                            <div class="task-actions">
+                                                <button class="action-btn" onclick="editTask('pl-1')" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="action-btn" onclick="duplicateTask('pl-1')" title="Duplicate">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                                <button class="action-btn danger" onclick="deleteTask('pl-1')" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr class="task-row" data-task-id="pl-2" data-status="in-progress" data-priority="high">
+                                        <td class="checkbox-cell">
+                                            <input type="checkbox" class="task-checkbox" data-task-id="pl-2">
+                                        </td>
+                                        <td class="task-cell">
+                                            <div class="task-info">
+                                                <div class="task-title-row">
+                                                    <h5 class="task-title">Marketing Campaign Development</h5>
+                                                    <span class="task-id">#PLQ1-02</span>
+                                                </div>
+                                                <p class="task-description">Create comprehensive marketing strategy and materials</p>
+                                                <div class="task-tags">
+                                                    <span class="tag marketing">Marketing</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="status-cell">
+                                            <div class="status-badge in-progress">In Progress</div>
+                                        </td>
+                                        <td class="priority-cell">
+                                            <div class="priority-badge high">High</div>
+                                        </td>
+                                        <td class="assignee-cell">
+                                            <div class="assignee-info multiple">
+                                                <div class="assignee-avatar">SM</div>
+                                                <div class="assignee-avatar">EW</div>
+                                                <span class="assignee-name">Sarah Miller +1</span>
+                                            </div>
+                                        </td>
+                                        <td class="due-date-cell">
+                                            <span class="due-date upcoming">Mar 18</span>
+                                        </td>
+                                        <td class="progress-cell">
+                                            <div class="progress-indicator">
+                                                <div class="progress-bar small">
+                                                    <div class="progress-fill" style="width: 70%"></div>
+                                                </div>
+                                                <span class="progress-text">70%</span>
+                                            </div>
+                                        </td>
+                                        <td class="actions-cell">
+                                            <div class="task-actions">
+                                                <button class="action-btn" onclick="editTask('pl-2')" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="action-btn" onclick="duplicateTask('pl-2')" title="Duplicate">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                                <button class="action-btn danger" onclick="deleteTask('pl-2')" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr class="task-row" data-task-id="pl-3" data-status="done" data-priority="medium">
+                                        <td class="checkbox-cell">
+                                            <input type="checkbox" class="task-checkbox" data-task-id="pl-3">
+                                        </td>
+                                        <td class="task-cell">
+                                            <div class="task-info">
+                                                <div class="task-title-row">
+                                                    <h5 class="task-title">Market Research Analysis</h5>
+                                                    <span class="task-id">#PLQ1-01</span>
+                                                </div>
+                                                <p class="task-description">Conduct comprehensive market analysis for new product launch</p>
+                                                <div class="task-tags">
+                                                    <span class="tag research">Research</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="status-cell">
+                                            <div class="status-badge done">Done</div>
+                                        </td>
+                                        <td class="priority-cell">
+                                            <div class="priority-badge medium">Medium</div>
+                                        </td>
+                                        <td class="assignee-cell">
+                                            <div class="assignee-info">
+                                                <div class="assignee-avatar">SM</div>
+                                                <span class="assignee-name">Sarah Miller</span>
+                                            </div>
+                                        </td>
+                                        <td class="due-date-cell">
+                                            <span class="due-date completed">Completed</span>
+                                        </td>
+                                        <td class="progress-cell">
+                                            <div class="progress-indicator">
+                                                <div class="progress-bar small">
+                                                    <div class="progress-fill" style="width: 100%"></div>
+                                                </div>
+                                                <span class="progress-text">100%</span>
+                                            </div>
+                                        </td>
+                                        <td class="actions-cell">
+                                            <div class="task-actions">
+                                                <button class="action-btn" onclick="editTask('pl-3')" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="action-btn" onclick="duplicateTask('pl-3')" title="Duplicate">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                                <button class="action-btn danger" onclick="deleteTask('pl-3')" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr class="task-row" data-task-id="pl-4" data-status="review" data-priority="low">
+                                        <td class="checkbox-cell">
+                                            <input type="checkbox" class="task-checkbox" data-task-id="pl-4">
+                                        </td>
+                                        <td class="task-cell">
+                                            <div class="task-info">
+                                                <div class="task-title-row">
+                                                    <h5 class="task-title">Competitor Analysis Review</h5>
+                                                    <span class="task-id">#PLQ1-04</span>
+                                                </div>
+                                                <p class="task-description">Review and finalize competitor product analysis report</p>
+                                                <div class="task-tags">
+                                                    <span class="tag review">Review</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="status-cell">
+                                            <div class="status-badge review">Review</div>
+                                        </td>
+                                        <td class="priority-cell">
+                                            <div class="priority-badge low">Low</div>
+                                        </td>
+                                        <td class="assignee-cell">
+                                            <div class="assignee-info">
+                                                <div class="assignee-avatar">MJ</div>
+                                                <span class="assignee-name">Michael Johnson</span>
+                                            </div>
+                                        </td>
+                                        <td class="due-date-cell">
+                                            <span class="due-date normal">Mar 22</span>
+                                        </td>
+                                        <td class="progress-cell">
+                                            <div class="progress-indicator">
+                                                <div class="progress-bar small">
+                                                    <div class="progress-fill" style="width: 95%"></div>
+                                                </div>
+                                                <span class="progress-text">95%</span>
+                                            </div>
+                                        </td>
+                                        <td class="actions-cell">
+                                            <div class="task-actions">
+                                                <button class="action-btn" onclick="editTask('pl-4')" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="action-btn" onclick="duplicateTask('pl-4')" title="Duplicate">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                                <button class="action-btn danger" onclick="deleteTask('pl-4')" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Cards View -->
+                        <div id="cards-view" class="cards-container">
+                            <div class="task-card" data-task-id="pl-1" data-status="todo" data-priority="high">
+                                <div class="card-header">
+                                    <input type="checkbox" class="task-checkbox" data-task-id="pl-1">
+                                    <div class="task-priority high"></div>
+                                    <div class="task-id">#PLQ1-03</div>
+                                </div>
+                                <div class="card-content">
+                                    <h5 class="task-title">Final Packaging Design</h5>
+                                    <p class="task-description">Complete and approve final product packaging design</p>
+                                    <div class="task-tags">
+                                        <span class="tag design">Design</span>
+                                        <span class="tag urgent">Urgent</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="task-assignee">
+                                        <div class="assignee-avatar">EW</div>
+                                        <span class="assignee-name">Emily Wilson</span>
+                                    </div>
+                                    <div class="task-due overdue">Today</div>
+                                </div>
+                                <div class="card-actions">
+                                    <div class="status-badge todo">To Do</div>
+                                    <div class="task-actions">
+                                        <button class="action-btn" onclick="editTask('pl-1')" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="duplicateTask('pl-1')" title="Duplicate">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                        <button class="action-btn danger" onclick="deleteTask('pl-1')" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Additional cards would be dynamically generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workspace-timeline" class="workspace-view">
+                    <div class="timeline-view-header">
+                        <div class="timeline-title">
+                            <h3>Project Timeline</h3>
+                            <p>Gantt chart with task dependencies and critical path</p>
+                        </div>
+                        <div class="timeline-controls">
+                            <div class="view-scale">
+                                <button class="scale-btn active" data-scale="weeks">Weeks</button>
+                                <button class="scale-btn" data-scale="months">Months</button>
+                                <button class="scale-btn" data-scale="quarters">Quarters</button>
+                            </div>
+                            <div class="timeline-options">
+                                <label class="timeline-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span>Show Dependencies</span>
+                                </label>
+                                <label class="timeline-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span>Critical Path</span>
+                                </label>
+                                <label class="timeline-checkbox">
+                                    <input type="checkbox">
+                                    <span>Milestones</span>
+                                </label>
+                            </div>
+                            <button class="btn-primary" onclick="addTimelineTask()">
+                                <i class="fas fa-plus"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="gantt-timeline-container">
+                        <div class="gantt-task-panel">
+                            <div class="task-panel-header">
+                                <div class="task-header-cell task-name-header">Task Name</div>
+                                <div class="task-header-cell task-duration-header">Duration</div>
+                                <div class="task-header-cell task-start-header">Start Date</div>
+                                <div class="task-header-cell task-end-header">End Date</div>
+                                <div class="task-header-cell task-progress-header">Progress</div>
+                            </div>
+                            
+                            <div class="task-panel-body">
+                                <div class="gantt-task-row critical" data-task-id="tl-1">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <button class="expand-btn expanded" onclick="toggleTaskChildren('tl-1')">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </button>
+                                            <div class="task-priority critical"></div>
+                                            <span class="task-name">Product Launch Q1</span>
+                                            <span class="task-type project">Project</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">44 days</div>
+                                    <div class="task-cell task-start-cell">Feb 1, 2024</div>
+                                    <div class="task-cell task-end-cell">Mar 15, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 75%"></div>
+                                            <span>75%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-task-row subtask" data-task-id="tl-2" data-parent="tl-1">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <div class="task-indent"></div>
+                                            <div class="task-priority high"></div>
+                                            <span class="task-name">Market Research & Analysis</span>
+                                            <span class="task-type milestone">Milestone</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">10 days</div>
+                                    <div class="task-cell task-start-cell">Feb 1, 2024</div>
+                                    <div class="task-cell task-end-cell">Feb 10, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar completed" style="width: 100%"></div>
+                                            <span>100%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-task-row subtask critical" data-task-id="tl-3" data-parent="tl-1">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <div class="task-indent"></div>
+                                            <div class="task-priority high"></div>
+                                            <span class="task-name">Packaging Design Development</span>
+                                            <span class="task-type task">Task</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">15 days</div>
+                                    <div class="task-cell task-start-cell">Feb 8, 2024</div>
+                                    <div class="task-cell task-end-cell">Feb 25, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 90%"></div>
+                                            <span>90%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-task-row subtask critical" data-task-id="tl-4" data-parent="tl-1">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <div class="task-indent"></div>
+                                            <div class="task-priority high"></div>
+                                            <span class="task-name">Marketing Strategy & Campaign</span>
+                                            <span class="task-type task">Task</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">20 days</div>
+                                    <div class="task-cell task-start-cell">Feb 15, 2024</div>
+                                    <div class="task-cell task-end-cell">Mar 10, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 65%"></div>
+                                            <span>65%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-task-row subtask" data-task-id="tl-5" data-parent="tl-1">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <div class="task-indent"></div>
+                                            <div class="task-priority medium"></div>
+                                            <span class="task-name">Distribution Setup</span>
+                                            <span class="task-type task">Task</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">12 days</div>
+                                    <div class="task-cell task-start-cell">Mar 1, 2024</div>
+                                    <div class="task-cell task-end-cell">Mar 15, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 30%"></div>
+                                            <span>30%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-task-row" data-task-id="tl-6">
+                                    <div class="task-cell task-name-cell">
+                                        <div class="task-hierarchy">
+                                            <button class="expand-btn collapsed" onclick="toggleTaskChildren('tl-6')">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                            <div class="task-priority medium"></div>
+                                            <span class="task-name">Website Redesign</span>
+                                            <span class="task-type project">Project</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-cell task-duration-cell">30 days</div>
+                                    <div class="task-cell task-start-cell">Mar 1, 2024</div>
+                                    <div class="task-cell task-end-cell">Apr 1, 2024</div>
+                                    <div class="task-cell task-progress-cell">
+                                        <div class="mini-progress">
+                                            <div class="mini-progress-bar" style="width: 45%"></div>
+                                            <span>45%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gantt-chart-panel">
+                            <div class="gantt-timeline-header">
+                                <div class="timeline-scale">
+                                    <div class="timeline-month">February 2024</div>
+                                    <div class="timeline-month">March 2024</div>
+                                    <div class="timeline-month">April 2024</div>
+                                </div>
+                                <div class="timeline-weeks">
+                                    <div class="timeline-week">W5</div>
+                                    <div class="timeline-week">W6</div>
+                                    <div class="timeline-week">W7</div>
+                                    <div class="timeline-week">W8</div>
+                                    <div class="timeline-week">W9</div>
+                                    <div class="timeline-week">W10</div>
+                                    <div class="timeline-week">W11</div>
+                                    <div class="timeline-week">W12</div>
+                                    <div class="timeline-week">W13</div>
+                                    <div class="timeline-week">W14</div>
+                                </div>
+                            </div>
+
+                            <div class="gantt-chart-body">
+                                <div class="gantt-row" data-task-id="tl-1">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar project-bar critical" style="left: 0%; width: 85%;">
+                                            <div class="bar-progress" style="width: 75%"></div>
+                                            <div class="bar-label">Product Launch Q1</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-row subtask-row" data-task-id="tl-2">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar milestone-bar completed" style="left: 2%; width: 18%;">
+                                            <div class="bar-progress" style="width: 100%"></div>
+                                            <div class="milestone-diamond"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-row subtask-row" data-task-id="tl-3">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar task-bar critical" style="left: 15%; width: 25%;">
+                                            <div class="bar-progress" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-row subtask-row" data-task-id="tl-4">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar task-bar critical" style="left: 30%; width: 35%;">
+                                            <div class="bar-progress" style="width: 65%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-row subtask-row" data-task-id="tl-5">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar task-bar" style="left: 60%; width: 25%;">
+                                            <div class="bar-progress" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="gantt-row" data-task-id="tl-6">
+                                    <div class="gantt-bar-container">
+                                        <div class="gantt-bar project-bar" style="left: 60%; width: 40%;">
+                                            <div class="bar-progress" style="width: 45%"></div>
+                                            <div class="bar-label">Website Redesign</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dependencies -->
+                                <svg class="dependencies-layer" width="100%" height="100%">
+                                    <!-- Market Research to Packaging Design -->
+                                    <path class="dependency-line" d="M 125 50 L 150 50 L 150 75 L 175 75" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                                    
+                                    <!-- Packaging Design to Marketing Strategy -->
+                                    <path class="dependency-line critical" d="M 225 75 L 250 75 L 250 100 L 275 100" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrowhead-critical)"/>
+                                    
+                                    <!-- Marketing Strategy to Distribution -->
+                                    <path class="dependency-line critical" d="M 325 100 L 350 100 L 350 125 L 375 125" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrowhead-critical)"/>
+
+                                    <!-- Arrow markers -->
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+                                        </marker>
+                                        <marker id="arrowhead-critical" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#dc2626"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-legend">
+                        <div class="legend-section">
+                            <h4>Legend</h4>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="legend-color project-legend"></div>
+                                    <span>Project</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color task-legend"></div>
+                                    <span>Task</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color milestone-legend"></div>
+                                    <span>Milestone</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color critical-legend"></div>
+                                    <span>Critical Path</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-stats">
+                            <div class="stat-item">
+                                <strong>Total Duration:</strong> 44 days
+                            </div>
+                            <div class="stat-item">
+                                <strong>Critical Path Length:</strong> 35 days
+                            </div>
+                            <div class="stat-item">
+                                <strong>Float Time:</strong> 9 days
+                            </div>
+                            <div class="stat-item">
+                                <strong>Overall Progress:</strong> 75%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workspace-calendar" class="workspace-view">
+                    <div class="workspace-placeholder">
+                        <h3>Project Calendar</h3>
+                        <p>Calendar view showing project milestones and deadlines coming soon...</p>
+                    </div>
+                </div>
+
+                <div id="workspace-pages" class="workspace-view">
+                    <div class="pages-header">
+                        <div class="pages-title">
+                            <h3>Project Pages</h3>
+                            <p>Documentation, wikis, and project knowledge base</p>
+                        </div>
+                        <div class="pages-actions">
+                            <div class="template-dropdown">
+                                <button class="btn-secondary" onclick="toggleTemplateDropdown()">
+                                    <i class="fas fa-file-alt"></i>
+                                    New from Template
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="template-menu" id="template-menu">
+                                    <div class="template-section">
+                                        <h5>Agile Templates</h5>
+                                        <button class="template-option" onclick="createFromTemplate('sprint-planning')">
+                                            <i class="fas fa-rocket"></i>
+                                            Sprint Planning
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('sprint-retrospective')">
+                                            <i class="fas fa-comments"></i>
+                                            Sprint Retrospective
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('daily-standup')">
+                                            <i class="fas fa-users"></i>
+                                            Daily Standup
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('user-stories')">
+                                            <i class="fas fa-user"></i>
+                                            User Stories
+                                        </button>
+                                    </div>
+                                    <div class="template-section">
+                                        <h5>Project Templates</h5>
+                                        <button class="template-option" onclick="createFromTemplate('project-charter')">
+                                            <i class="fas fa-flag"></i>
+                                            Project Charter
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('requirements-doc')">
+                                            <i class="fas fa-list-check"></i>
+                                            Requirements Document
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('meeting-notes')">
+                                            <i class="fas fa-note-sticky"></i>
+                                            Meeting Notes
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('risk-register')">
+                                            <i class="fas fa-triangle-exclamation"></i>
+                                            Risk Register
+                                        </button>
+                                    </div>
+                                    <div class="template-section">
+                                        <h5>Documentation</h5>
+                                        <button class="template-option" onclick="createFromTemplate('technical-spec')">
+                                            <i class="fas fa-code"></i>
+                                            Technical Specification
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('api-docs')">
+                                            <i class="fas fa-plug"></i>
+                                            API Documentation
+                                        </button>
+                                        <button class="template-option" onclick="createFromTemplate('troubleshooting')">
+                                            <i class="fas fa-wrench"></i>
+                                            Troubleshooting Guide
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="createNewPage()">
+                                <i class="fas fa-plus"></i>
+                                New Page
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pages-content">
+                        <div class="pages-sidebar">
+                            <div class="pages-tree">
+                                <div class="page-folder">
+                                    <div class="folder-header" onclick="toggleFolder('agile-folder')">
+                                        <i class="fas fa-folder folder-icon"></i>
+                                        <span class="folder-name">Agile & Scrum</span>
+                                        <i class="fas fa-chevron-down folder-toggle"></i>
+                                    </div>
+                                    <div class="folder-content" id="agile-folder">
+                                        <div class="page-item active" onclick="selectPage('sprint-plan-1')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Sprint 1 Planning</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('user-stories-1')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>User Stories Backlog</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('retro-1')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Sprint 1 Retrospective</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('daily-notes')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Daily Standup Notes</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="page-folder">
+                                    <div class="folder-header" onclick="toggleFolder('docs-folder')">
+                                        <i class="fas fa-folder folder-icon"></i>
+                                        <span class="folder-name">Project Documentation</span>
+                                        <i class="fas fa-chevron-down folder-toggle"></i>
+                                    </div>
+                                    <div class="folder-content" id="docs-folder">
+                                        <div class="page-item" onclick="selectPage('project-charter')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Project Charter</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('requirements')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Requirements Document</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('technical-spec')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Technical Specification</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="page-folder">
+                                    <div class="folder-header" onclick="toggleFolder('meetings-folder')">
+                                        <i class="fas fa-folder folder-icon"></i>
+                                        <span class="folder-name">Meeting Notes</span>
+                                        <i class="fas fa-chevron-down folder-toggle"></i>
+                                    </div>
+                                    <div class="folder-content" id="meetings-folder">
+                                        <div class="page-item" onclick="selectPage('kickoff-meeting')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Project Kickoff - Mar 1</span>
+                                        </div>
+                                        <div class="page-item" onclick="selectPage('weekly-sync')">
+                                            <i class="fas fa-file-alt"></i>
+                                            <span>Weekly Sync - Mar 8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pages-main">
+                            <div class="page-editor" id="sprint-plan-1">
+                                <div class="page-header">
+                                    <div class="page-breadcrumb">
+                                        <span>Agile & Scrum</span>
+                                        <i class="fas fa-chevron-right"></i>
+                                        <span>Sprint 1 Planning</span>
+                                    </div>
+                                    <div class="page-actions">
+                                        <button class="action-btn" onclick="exportPage()" title="Export">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="sharePage()" title="Share">
+                                            <i class="fas fa-share"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="editPage()" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="page-content">
+                                    <div class="page-title-section">
+                                        <h1>Sprint 1 Planning</h1>
+                                        <div class="page-meta">
+                                            <span class="meta-item">
+                                                <i class="fas fa-calendar"></i>
+                                                Created: Mar 1, 2024
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="fas fa-user"></i>
+                                                Created by: Sarah Miller
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="fas fa-clock"></i>
+                                                Last updated: 2 hours ago
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="page-body">
+                                        <div class="sprint-overview">
+                                            <h2>Sprint Overview</h2>
+                                            <div class="sprint-details">
+                                                <div class="detail-item">
+                                                    <strong>Sprint Goal:</strong> Complete core product packaging design and initiate marketing strategy development
+                                                </div>
+                                                <div class="detail-item">
+                                                    <strong>Duration:</strong> March 1 - March 15, 2024 (2 weeks)
+                                                </div>
+                                                <div class="detail-item">
+                                                    <strong>Team Capacity:</strong> 5 team members, 80 story points
+                                                </div>
+                                                <div class="detail-item">
+                                                    <strong>Sprint Master:</strong> Sarah Miller
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="sprint-backlog">
+                                            <h2>Sprint Backlog</h2>
+                                            <div class="backlog-table">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Story</th>
+                                                            <th>Priority</th>
+                                                            <th>Points</th>
+                                                            <th>Assignee</th>
+                                                            <th>Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>As a customer, I want to see appealing product packaging</td>
+                                                            <td><span class="priority-badge high">High</span></td>
+                                                            <td>13</td>
+                                                            <td>Emily Wilson</td>
+                                                            <td><span class="status-badge in-progress">In Progress</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>As a marketer, I need competitive analysis data</td>
+                                                            <td><span class="priority-badge high">High</span></td>
+                                                            <td>8</td>
+                                                            <td>Sarah Miller</td>
+                                                            <td><span class="status-badge done">Done</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>As a PM, I need marketing strategy framework</td>
+                                                            <td><span class="priority-badge medium">Medium</span></td>
+                                                            <td>21</td>
+                                                            <td>Michael Johnson</td>
+                                                            <td><span class="status-badge todo">To Do</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>As a designer, I need brand guidelines</td>
+                                                            <td><span class="priority-badge medium">Medium</span></td>
+                                                            <td>5</td>
+                                                            <td>Emily Wilson</td>
+                                                            <td><span class="status-badge done">Done</span></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <div class="sprint-commitment">
+                                            <h2>Sprint Commitment</h2>
+                                            <div class="commitment-text">
+                                                <p>The team commits to delivering a completed product packaging design that aligns with our brand guidelines and appeals to our target demographic. We also commit to establishing the foundational elements of our marketing strategy.</p>
+                                                
+                                                <h3>Definition of Done</h3>
+                                                <ul>
+                                                    <li>Packaging design approved by stakeholders</li>
+                                                    <li>Design files delivered in required formats</li>
+                                                    <li>Marketing framework documented and reviewed</li>
+                                                    <li>All user stories meet acceptance criteria</li>
+                                                    <li>Code reviewed and tested (if applicable)</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div class="sprint-risks">
+                                            <h2>Risks & Dependencies</h2>
+                                            <div class="risks-list">
+                                                <div class="risk-item">
+                                                    <div class="risk-severity high">High</div>
+                                                    <div class="risk-description">
+                                                        <strong>Stakeholder availability:</strong> Key stakeholders may not be available for design approval meetings
+                                                    </div>
+                                                </div>
+                                                <div class="risk-item">
+                                                    <div class="risk-severity medium">Medium</div>
+                                                    <div class="risk-description">
+                                                        <strong>Vendor delays:</strong> External design vendor may have capacity constraints
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workspace-files" class="workspace-view">
+                    <div class="workspace-placeholder">
+                        <h3>Project Files</h3>
+                        <p>File management and document sharing coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Create New Project</h3>
+                <span class="close" onclick="closeModal('createProjectModal')">&times;</span>
+            </div>
+            <form class="project-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" required placeholder="Enter project name">
+                    </div>
+                    <div class="form-group">
+                        <label for="project-type">Project Type</label>
+                        <select id="project-type" required>
+                            <option value="">Select type...</option>
+                            <option value="product-launch">Product Launch</option>
+                            <option value="marketing">Marketing Campaign</option>
+                            <option value="software">Software Development</option>
+                            <option value="research">Research & Development</option>
+                            <option value="operations">Operations</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" rows="3" placeholder="Describe the project goals and objectives"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-start">Start Date</label>
+                        <input type="date" id="project-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-end">End Date</label>
+                        <input type="date" id="project-end" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="project-priority">Priority</label>
+                        <select id="project-priority" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-status">Status</label>
+                        <select id="project-status" required>
+                            <option value="planning">Planning</option>
+                            <option value="active">Active</option>
+                            <option value="on-hold">On Hold</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-team">Team Members</label>
+                    <div class="team-selector">
+                        <div class="team-member-option">
+                            <input type="checkbox" id="member-sm" value="sarah-miller">
+                            <label for="member-sm">Sarah Miller</label>
+                        </div>
+                        <div class="team-member-option">
+                            <input type="checkbox" id="member-mj" value="michael-johnson">
+                            <label for="member-mj">Michael Johnson</label>
+                        </div>
+                        <div class="team-member-option">
+                            <input type="checkbox" id="member-ew" value="emily-wilson">
+                            <label for="member-ew">Emily Wilson</label>
+                        </div>
+                        <div class="team-member-option">
+                            <input type="checkbox" id="member-ar" value="alex-rodriguez">
+                            <label for="member-ar">Alex Rodriguez</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createProjectModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Details Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Task Details</h3>
+                <span class="close" onclick="closeModal('taskModal')">&times;</span>
+            </div>
+            <div class="task-modal-content">
+                <div class="task-main-section">
+                    <div class="task-header-info">
+                        <div class="task-id-section">
+                            <span class="task-id-label" id="task-modal-id">#PLQ1-03</span>
+                            <div class="task-priority-section">
+                                <label>Priority:</label>
+                                <select id="task-modal-priority" class="priority-select">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="task-status-section">
+                            <label>Status:</label>
+                            <select id="task-modal-status" class="status-select">
+                                <option value="backlog">Backlog</option>
+                                <option value="todo">To Do</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="review">Review</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="task-title-section">
+                        <label for="task-modal-title-input">Title</label>
+                        <input type="text" id="task-modal-title-input" class="task-title-input" placeholder="Task title">
+                    </div>
+
+                    <div class="task-description-section">
+                        <label for="task-modal-description">Description</label>
+                        <textarea id="task-modal-description" rows="4" placeholder="Add a description for this task..."></textarea>
+                    </div>
+
+                    <div class="task-details-grid">
+                        <div class="task-detail-item">
+                            <label for="task-modal-assignee">Assignee</label>
+                            <select id="task-modal-assignee" class="assignee-select">
+                                <option value="">Unassigned</option>
+                                <option value="sarah-miller">Sarah Miller</option>
+                                <option value="michael-johnson">Michael Johnson</option>
+                                <option value="emily-wilson">Emily Wilson</option>
+                                <option value="alex-rodriguez">Alex Rodriguez</option>
+                            </select>
+                        </div>
+
+                        <div class="task-detail-item">
+                            <label for="task-modal-due-date">Due Date</label>
+                            <input type="date" id="task-modal-due-date" class="due-date-input">
+                        </div>
+
+                        <div class="task-detail-item">
+                            <label for="task-modal-project">Project</label>
+                            <select id="task-modal-project" class="project-select">
+                                <option value="product-launch-q1">Product Launch Q1</option>
+                                <option value="website-redesign">Website Redesign</option>
+                            </select>
+                        </div>
+
+                        <div class="task-detail-item">
+                            <label for="task-modal-progress">Progress</label>
+                            <div class="progress-input-section">
+                                <input type="range" id="task-modal-progress" class="progress-slider" min="0" max="100" value="0">
+                                <span id="task-modal-progress-value" class="progress-value">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-tags-section">
+                        <label>Tags</label>
+                        <div class="tags-container" id="task-modal-tags">
+                            <!-- Tags will be dynamically added here -->
+                        </div>
+                        <div class="add-tag-section">
+                            <input type="text" id="new-tag-input" placeholder="Add a tag..." maxlength="20">
+                            <button type="button" class="btn-add-tag" onclick="addTaskTag()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-sidebar">
+                    <div class="task-activity-section">
+                        <h4>Activity</h4>
+                        <div class="activity-feed" id="task-activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-avatar">SM</div>
+                                <div class="activity-content">
+                                    <div class="activity-header">
+                                        <span class="activity-user">Sarah Miller</span>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                    <div class="activity-text">Task created</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="add-comment-section">
+                            <textarea id="new-comment" placeholder="Add a comment..." rows="2"></textarea>
+                            <button type="button" class="btn-primary btn-sm" onclick="addTaskComment()">
+                                Comment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-attachments-section">
+                        <h4>Attachments</h4>
+                        <div class="attachments-list" id="task-attachments">
+                            <div class="no-attachments">No attachments yet</div>
+                        </div>
+                        <button type="button" class="btn-secondary btn-sm" onclick="showAttachmentUpload()">
+                            <i class="fas fa-paperclip"></i>
+                            Add Attachment
+                        </button>
+                    </div>
+
+                    <div class="task-subtasks-section">
+                        <h4>Subtasks</h4>
+                        <div class="subtasks-list" id="task-subtasks">
+                            <!-- Subtasks will be dynamically added here -->
+                        </div>
+                        <button type="button" class="btn-secondary btn-sm" onclick="addSubtask()">
+                            <i class="fas fa-plus"></i>
+                            Add Subtask
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-actions-left">
+                    <button type="button" class="btn-danger" onclick="confirmDeleteTask()" id="delete-task-btn">
+                        <i class="fas fa-trash"></i>
+                        Delete Task
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="duplicateCurrentTask()">
+                        <i class="fas fa-copy"></i>
+                        Duplicate
+                    </button>
+                </div>
+                <div class="modal-actions-right">
+                    <button type="button" class="btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+                    <button type="button" class="btn-primary" onclick="saveTaskChanges()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div id="createTaskModal" class="modal">
+        <div class="modal-content medium">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <span class="close" onclick="closeModal('createTaskModal')">&times;</span>
+            </div>
+            <form class="create-task-form" onsubmit="createNewTask(event)">
+                <div class="form-group">
+                    <label for="new-task-title">Task Title</label>
+                    <input type="text" id="new-task-title" required placeholder="Enter task title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-task-description">Description</label>
+                    <textarea id="new-task-description" rows="3" placeholder="Describe the task..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="new-task-assignee">Assignee</label>
+                        <select id="new-task-assignee">
+                            <option value="">Unassigned</option>
+                            <option value="sarah-miller">Sarah Miller</option>
+                            <option value="michael-johnson">Michael Johnson</option>
+                            <option value="emily-wilson">Emily Wilson</option>
+                            <option value="alex-rodriguez">Alex Rodriguez</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-task-priority">Priority</label>
+                        <select id="new-task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="new-task-status">Status</label>
+                        <select id="new-task-status">
+                            <option value="backlog">Backlog</option>
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="review">Review</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-task-due">Due Date</label>
+                        <input type="date" id="new-task-due">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createTaskModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../src/scripts/pm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</body>
+</html>

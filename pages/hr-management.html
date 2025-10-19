@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management - UP PLATFORM</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <link rel="stylesheet" href="../src/styles/hr.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UP PLATFORM</h1>
+                    <span class="tagline">HR Management</span>
+                </div>
+                <nav class="nav">
+                    <a href="../index.html" class="nav-item">
+                        <span class="nav-icon">🏠</span>
+                        Dashboard
+                    </a>
+                    <a href="hr-management.html" class="nav-item active">
+                        <span class="nav-icon">👥</span>
+                        HR Management
+                    </a>
+                    <a href="time-tracking.html" class="nav-item">
+                        <span class="nav-icon">⏰</span>
+                        Time Tracking
+                    </a>
+                    <a href="project-management.html" class="nav-item">
+                        <span class="nav-icon">📋</span>
+                        Project Management
+                    </a>
+                    <a href="file-database.html" class="nav-item">
+                        <span class="nav-icon">📁</span>
+                        File Database
+                    </a>
+                </nav>
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <span>UP</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2>HR Management</h2>
+                <p>Organizational structure and employee directory</p>
+            </div>
+
+            <div class="hr-tabs">
+                <button class="tab-btn active" data-tab="directory">Employee Directory</button>
+                <button class="tab-btn" data-tab="orgchart">Organization Chart</button>
+                <button class="tab-btn" data-tab="volunteers">Volunteer Tracking</button>
+            </div>
+
+            <!-- Employee Directory Tab -->
+            <div id="directory" class="tab-content active">
+                <div class="directory-header">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search employees..." id="employee-search">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <button class="add-btn" onclick="showAddEmployeeModal()">+ Add Employee</button>
+                </div>
+
+                <div class="employee-grid">
+                    <div class="employee-card" data-role="director">
+                        <div class="employee-avatar">JD</div>
+                        <div class="employee-info">
+                            <h4>John Doe</h4>
+                            <p class="role">Executive Director</p>
+                            <p class="department">Leadership</p>
+                            <p class="email">john.doe@unityprovisions.com</p>
+                            <p class="phone">+1 (555) 123-4567</p>
+                            <div class="employee-actions">
+                                <button class="btn-secondary">Edit</button>
+                                <button class="btn-primary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="employee-card" data-role="director">
+                        <div class="employee-avatar">SM</div>
+                        <div class="employee-info">
+                            <h4>Sarah Miller</h4>
+                            <p class="role">Operations Director</p>
+                            <p class="department">Operations</p>
+                            <p class="email">sarah.miller@unityprovisions.com</p>
+                            <p class="phone">+1 (555) 234-5678</p>
+                            <div class="employee-actions">
+                                <button class="btn-secondary">Edit</button>
+                                <button class="btn-primary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="employee-card" data-role="manager">
+                        <div class="employee-avatar">MJ</div>
+                        <div class="employee-info">
+                            <h4>Michael Johnson</h4>
+                            <p class="role">Program Manager</p>
+                            <p class="department">Programs</p>
+                            <p class="email">michael.johnson@unityprovisions.com</p>
+                            <p class="phone">+1 (555) 345-6789</p>
+                            <div class="employee-actions">
+                                <button class="btn-secondary">Edit</button>
+                                <button class="btn-primary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="employee-card" data-role="staff">
+                        <div class="employee-avatar">EW</div>
+                        <div class="employee-info">
+                            <h4>Emily Wilson</h4>
+                            <p class="role">Community Coordinator</p>
+                            <p class="department">Community</p>
+                            <p class="email">emily.wilson@unityprovisions.com</p>
+                            <p class="phone">+1 (555) 456-7890</p>
+                            <div class="employee-actions">
+                                <button class="btn-secondary">Edit</button>
+                                <button class="btn-primary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization Chart Tab -->
+            <div id="orgchart" class="tab-content">
+                <div class="org-chart">
+                    <div class="org-level level-1">
+                        <div class="org-card director">
+                            <div class="org-avatar">JD</div>
+                            <div class="org-info">
+                                <h4>John Doe</h4>
+                                <p>Executive Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="org-level level-2">
+                        <div class="org-card director">
+                            <div class="org-avatar">SM</div>
+                            <div class="org-info">
+                                <h4>Sarah Miller</h4>
+                                <p>Operations Director</p>
+                            </div>
+                        </div>
+                        <div class="org-card director">
+                            <div class="org-avatar">RB</div>
+                            <div class="org-info">
+                                <h4>Robert Brown</h4>
+                                <p>Development Director</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="org-level level-3">
+                        <div class="org-card manager">
+                            <div class="org-avatar">MJ</div>
+                            <div class="org-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Program Manager</p>
+                            </div>
+                        </div>
+                        <div class="org-card manager">
+                            <div class="org-avatar">LG</div>
+                            <div class="org-info">
+                                <h4>Lisa Garcia</h4>
+                                <p>Community Manager</p>
+                            </div>
+                        </div>
+                        <div class="org-card manager">
+                            <div class="org-avatar">DT</div>
+                            <div class="org-info">
+                                <h4>David Thompson</h4>
+                                <p>Fundraising Manager</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="org-level level-4">
+                        <div class="org-card staff">
+                            <div class="org-avatar">EW</div>
+                            <div class="org-info">
+                                <h4>Emily Wilson</h4>
+                                <p>Community Coordinator</p>
+                            </div>
+                        </div>
+                        <div class="org-card staff">
+                            <div class="org-avatar">AL</div>
+                            <div class="org-info">
+                                <h4>Alex Lee</h4>
+                                <p>Program Coordinator</p>
+                            </div>
+                        </div>
+                        <div class="org-card staff">
+                            <div class="org-avatar">JK</div>
+                            <div class="org-info">
+                                <h4>Jessica Kim</h4>
+                                <p>Development Assistant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteer Tracking Tab -->
+            <div id="volunteers" class="tab-content">
+                <div class="volunteer-header">
+                    <div class="volunteer-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">47</span>
+                            <span class="stat-label">Active Volunteers</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">New This Month</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">320</span>
+                            <span class="stat-label">Total Hours</span>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="showAddVolunteerModal()">+ Add Volunteer</button>
+                </div>
+
+                <div class="volunteer-list">
+                    <div class="volunteer-item">
+                        <div class="volunteer-avatar">MC</div>
+                        <div class="volunteer-info">
+                            <h4>Maria Chen</h4>
+                            <p class="volunteer-role">Food Distribution</p>
+                            <p class="volunteer-hours">24 hours this month</p>
+                            <p class="volunteer-contact">maria.chen@email.com</p>
+                        </div>
+                        <div class="volunteer-status active">Active</div>
+                        <div class="volunteer-actions">
+                            <button class="btn-secondary">Edit</button>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="volunteer-item">
+                        <div class="volunteer-avatar">TH</div>
+                        <div class="volunteer-info">
+                            <h4>Tom Harris</h4>
+                            <p class="volunteer-role">Community Outreach</p>
+                            <p class="volunteer-hours">16 hours this month</p>
+                            <p class="volunteer-contact">tom.harris@email.com</p>
+                        </div>
+                        <div class="volunteer-status active">Active</div>
+                        <div class="volunteer-actions">
+                            <button class="btn-secondary">Edit</button>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="volunteer-item">
+                        <div class="volunteer-avatar">NK</div>
+                        <div class="volunteer-info">
+                            <h4>Nina Kumar</h4>
+                            <p class="volunteer-role">Administrative Support</p>
+                            <p class="volunteer-hours">8 hours this month</p>
+                            <p class="volunteer-contact">nina.kumar@email.com</p>
+                        </div>
+                        <div class="volunteer-status inactive">Inactive</div>
+                        <div class="volunteer-actions">
+                            <button class="btn-secondary">Edit</button>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Employee</h3>
+                <span class="close" onclick="closeModal('addEmployeeModal')">&times;</span>
+            </div>
+            <form class="employee-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="director">Director</option>
+                            <option value="manager">Manager</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addEmployeeModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../src/scripts/hr.js"></script>
+</body>
+</html>

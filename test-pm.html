@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-btn { 
+            padding: 10px 20px; 
+            margin: 10px; 
+            background: #3b82f6; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        .test-btn:hover { background: #2563eb; }
+        .test-result { 
+            background: #f0f0f0; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-left: 4px solid #3b82f6; 
+        }
+    </style>
+</head>
+<body>
+    <h1>PM System Test Page</h1>
+    
+    <div>
+        <h2>Test Project Navigation</h2>
+        <button class="test-btn" onclick="testProjectWorkspace()">Test Project Workspace</button>
+        <button class="test-btn" onclick="testClickableStats()">Test Clickable Stats</button>
+        <button class="test-btn" onclick="testKanbanTasks()">Test Kanban Tasks</button>
+    </div>
+    
+    <div id="test-results"></div>
+
+    <script>
+        function testProjectWorkspace() {
+            const results = document.getElementById('test-results');
+            
+            try {
+                // Test if the function exists
+                if (typeof openProjectWorkspace === 'function') {
+                    results.innerHTML += '<div class="test-result">✅ openProjectWorkspace function exists</div>';
+                    
+                    // Test calling it
+                    openProjectWorkspace('product-launch-q1', 'Product Launch Q1');
+                    results.innerHTML += '<div class="test-result">✅ openProjectWorkspace called successfully</div>';
+                } else {
+                    results.innerHTML += '<div class="test-result">❌ openProjectWorkspace function not found</div>';
+                }
+            } catch (error) {
+                results.innerHTML += '<div class="test-result">❌ Error: ' + error.message + '</div>';
+            }
+        }
+
+        function testClickableStats() {
+            const results = document.getElementById('test-results');
+            
+            try {
+                if (typeof navigateToProjects === 'function') {
+                    results.innerHTML += '<div class="test-result">✅ navigateToProjects function exists</div>';
+                    navigateToProjects('active');
+                    results.innerHTML += '<div class="test-result">✅ navigateToProjects called successfully</div>';
+                } else {
+                    results.innerHTML += '<div class="test-result">❌ navigateToProjects function not found</div>';
+                }
+            } catch (error) {
+                results.innerHTML += '<div class="test-result">❌ Error: ' + error.message + '</div>';
+            }
+        }
+
+        function testKanbanTasks() {
+            const results = document.getElementById('test-results');
+            
+            try {
+                if (window.pmSystem) {
+                    results.innerHTML += '<div class="test-result">✅ pmSystem object exists</div>';
+                    
+                    if (typeof window.pmSystem.showTaskModal === 'function') {
+                        results.innerHTML += '<div class="test-result">✅ showTaskModal method exists</div>';
+                        window.pmSystem.showTaskModal('test-task-1');
+                        results.innerHTML += '<div class="test-result">✅ showTaskModal called successfully</div>';
+                    } else {
+                        results.innerHTML += '<div class="test-result">❌ showTaskModal method not found</div>';
+                    }
+                } else {
+                    results.innerHTML += '<div class="test-result">❌ pmSystem object not found</div>';
+                }
+            } catch (error) {
+                results.innerHTML += '<div class="test-result">❌ Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Load the PM script and test initialization
+        window.addEventListener('load', () => {
+            const script = document.createElement('script');
+            script.src = 'src/scripts/pm.js';
+            script.onload = () => {
+                setTimeout(() => {
+                    const results = document.getElementById('test-results');
+                    if (window.pmSystem) {
+                        results.innerHTML += '<div class="test-result">✅ PM System initialized successfully</div>';
+                        results.innerHTML += '<div class="test-result">📊 Current view: ' + window.pmSystem.currentView + '</div>';
+                    } else {
+                        results.innerHTML += '<div class="test-result">❌ PM System failed to initialize</div>';
+                    }
+                }, 100);
+            };
+            script.onerror = () => {
+                const results = document.getElementById('test-results');
+                results.innerHTML += '<div class="test-result">❌ Failed to load PM script</div>';
+            };
+            document.head.appendChild(script);
+        });
+    </script>
+</body>
+</html>

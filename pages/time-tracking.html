@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking - UP PLATFORM</title>
+    <link rel="stylesheet" href="../src/styles/main.css">
+    <link rel="stylesheet" href="../src/styles/time-tracking.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>UP PLATFORM</h1>
+                    <span class="tagline">Time Tracking</span>
+                </div>
+                <nav class="nav">
+                    <a href="../index.html" class="nav-item">
+                        <span class="nav-icon">🏠</span>
+                        Dashboard
+                    </a>
+                    <a href="hr-management.html" class="nav-item">
+                        <span class="nav-icon">👥</span>
+                        HR Management
+                    </a>
+                    <a href="time-tracking.html" class="nav-item active">
+                        <span class="nav-icon">⏰</span>
+                        Time Tracking
+                    </a>
+                    <a href="project-management.html" class="nav-item">
+                        <span class="nav-icon">📋</span>
+                        Project Management
+                    </a>
+                    <a href="file-database.html" class="nav-item">
+                        <span class="nav-icon">📁</span>
+                        File Database
+                    </a>
+                </nav>
+                <div class="user-profile">
+                    <div class="profile-avatar">
+                        <span>UP</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2>Time Tracking</h2>
+                <p>Clock in/out system for volunteers and core team</p>
+            </div>
+
+            <!-- Quick Clock In/Out Section -->
+            <div class="clock-section">
+                <div class="clock-card">
+                    <div class="current-time">
+                        <h3 id="current-time-display">--:--:-- --</h3>
+                        <p id="current-date-display">---, --- --, ----</p>
+                    </div>
+                    
+                    <div class="clock-status" id="clock-status">
+                        <div class="status-indicator not-clocked-in" id="status-indicator">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Not Clocked In</span>
+                        </div>
+                        <div class="current-session" id="current-session" style="display: none;">
+                            <p>Session started at: <span id="session-start-time">--:--</span></p>
+                            <p>Duration: <span id="session-duration">00:00:00</span></p>
+                        </div>
+                    </div>
+
+                    <div class="clock-actions">
+                        <button class="clock-btn clock-in" id="clock-in-btn" onclick="clockIn()">
+                            <span class="btn-icon">⏰</span>
+                            Clock In
+                        </button>
+                        <button class="clock-btn clock-out" id="clock-out-btn" onclick="clockOut()" style="display: none;">
+                            <span class="btn-icon">🏁</span>
+                            Clock Out
+                        </button>
+                    </div>
+                </div>
+
+                <div class="user-selection">
+                    <h4>Select User</h4>
+                    <select id="user-select" onchange="switchUser()">
+                        <option value="">Select a person...</option>
+                        <optgroup label="Core Team">
+                            <option value="john-doe">John Doe - Executive Director</option>
+                            <option value="sarah-miller">Sarah Miller - Operations Director</option>
+                            <option value="michael-johnson">Michael Johnson - Program Manager</option>
+                            <option value="emily-wilson">Emily Wilson - Community Coordinator</option>
+                        </optgroup>
+                        <optgroup label="Volunteers">
+                            <option value="maria-chen">Maria Chen - Food Distribution</option>
+                            <option value="tom-harris">Tom Harris - Community Outreach</option>
+                            <option value="nina-kumar">Nina Kumar - Administrative Support</option>
+                            <option value="alex-rodriguez">Alex Rodriguez - Event Support</option>
+                            <option value="lisa-park">Lisa Park - Food Prep</option>
+                        </optgroup>
+                    </select>
+                    
+                    <div class="selected-user-info" id="selected-user-info" style="display: none;">
+                        <div class="user-avatar" id="user-avatar">--</div>
+                        <div class="user-details">
+                            <h5 id="user-name">--</h5>
+                            <p id="user-role">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Tracking Tabs -->
+            <div class="time-tabs">
+                <button class="tab-btn active" data-tab="today">Today's Activity</button>
+                <button class="tab-btn" data-tab="timesheet">Timesheet</button>
+                <button class="tab-btn" data-tab="reports">Reports</button>
+                <button class="tab-btn" data-tab="manage">Manage Time</button>
+            </div>
+
+            <!-- Today's Activity Tab -->
+            <div id="today" class="tab-content active">
+                <div class="activity-summary">
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <span class="summary-number" id="today-total-hours">0.0</span>
+                            <span class="summary-label">Hours Today</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-number" id="today-sessions">0</span>
+                            <span class="summary-label">Sessions</span>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-number" id="people-today">0</span>
+                            <span class="summary-label">People Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="today-timeline">
+                    <h4>Today's Timeline</h4>
+                    <div class="timeline-container" id="today-timeline">
+                        <div class="timeline-item sample">
+                            <div class="timeline-time">09:00 AM</div>
+                            <div class="timeline-content">
+                                <div class="timeline-user">
+                                    <div class="timeline-avatar">MC</div>
+                                    <div class="timeline-info">
+                                        <h5>Maria Chen</h5>
+                                        <p>Clocked in - Food Distribution</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-duration">Active</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item sample">
+                            <div class="timeline-time">08:30 AM</div>
+                            <div class="timeline-content">
+                                <div class="timeline-user">
+                                    <div class="timeline-avatar">TH</div>
+                                    <div class="timeline-info">
+                                        <h5>Tom Harris</h5>
+                                        <p>Clocked out - Community Outreach</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-duration completed">3h 30m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timesheet Tab -->
+            <div id="timesheet" class="tab-content">
+                <div class="timesheet-controls">
+                    <div class="date-range">
+                        <label for="start-date">From:</label>
+                        <input type="date" id="start-date">
+                        <label for="end-date">To:</label>
+                        <input type="date" id="end-date">
+                        <button class="btn-primary" onclick="loadTimesheet()">Load</button>
+                    </div>
+                    <div class="timesheet-actions">
+                        <button class="btn-secondary" onclick="exportTimesheet()">Export CSV</button>
+                        <button class="btn-primary" onclick="showAddTimeModal()">+ Add Time Entry</button>
+                    </div>
+                </div>
+
+                <div class="timesheet-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Clock In</th>
+                                <th>Clock Out</th>
+                                <th>Duration</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timesheet-body">
+                            <tr>
+                                <td>2024-01-15</td>
+                                <td>Maria Chen</td>
+                                <td>Food Distribution</td>
+                                <td>09:00 AM</td>
+                                <td>12:30 PM</td>
+                                <td>3h 30m</td>
+                                <td>Food prep and distribution</td>
+                                <td>
+                                    <button class="btn-sm btn-secondary">Edit</button>
+                                    <button class="btn-sm btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-15</td>
+                                <td>Tom Harris</td>
+                                <td>Community Outreach</td>
+                                <td>10:00 AM</td>
+                                <td>02:00 PM</td>
+                                <td>4h 0m</td>
+                                <td>Community event setup</td>
+                                <td>
+                                    <button class="btn-sm btn-secondary">Edit</button>
+                                    <button class="btn-sm btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-01-14</td>
+                                <td>Nina Kumar</td>
+                                <td>Administrative Support</td>
+                                <td>01:00 PM</td>
+                                <td>03:30 PM</td>
+                                <td>2h 30m</td>
+                                <td>Data entry and filing</td>
+                                <td>
+                                    <button class="btn-sm btn-secondary">Edit</button>
+                                    <button class="btn-sm btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <div class="reports-header">
+                    <h4>Time Tracking Reports</h4>
+                    <div class="report-filters">
+                        <select id="report-period">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                        <select id="report-type">
+                            <option value="all">All People</option>
+                            <option value="volunteers">Volunteers Only</option>
+                            <option value="staff">Staff Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h5>Total Volunteer Hours</h5>
+                        <div class="report-number">247.5</div>
+                        <div class="report-subtitle">This month</div>
+                    </div>
+                    <div class="report-card">
+                        <h5>Average Session Length</h5>
+                        <div class="report-number">3.2</div>
+                        <div class="report-subtitle">Hours per session</div>
+                    </div>
+                    <div class="report-card">
+                        <h5>Most Active Day</h5>
+                        <div class="report-number">Wed</div>
+                        <div class="report-subtitle">42 hours logged</div>
+                    </div>
+                    <div class="report-card">
+                        <h5>Active Volunteers</h5>
+                        <div class="report-number">23</div>
+                        <div class="report-subtitle">This month</div>
+                    </div>
+                </div>
+
+                <div class="top-contributors">
+                    <h5>Top Contributors This Month</h5>
+                    <div class="contributor-list">
+                        <div class="contributor-item">
+                            <div class="contributor-rank">1</div>
+                            <div class="contributor-avatar">MC</div>
+                            <div class="contributor-info">
+                                <h6>Maria Chen</h6>
+                                <p>Food Distribution</p>
+                            </div>
+                            <div class="contributor-hours">42.5 hrs</div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-rank">2</div>
+                            <div class="contributor-avatar">TH</div>
+                            <div class="contributor-info">
+                                <h6>Tom Harris</h6>
+                                <p>Community Outreach</p>
+                            </div>
+                            <div class="contributor-hours">38.0 hrs</div>
+                        </div>
+                        <div class="contributor-item">
+                            <div class="contributor-rank">3</div>
+                            <div class="contributor-avatar">AR</div>
+                            <div class="contributor-info">
+                                <h6>Alex Rodriguez</h6>
+                                <p>Event Support</p>
+                            </div>
+                            <div class="contributor-hours">35.5 hrs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Time Tab -->
+            <div id="manage" class="tab-content">
+                <div class="manage-header">
+                    <h4>Manage Time Entries</h4>
+                    <button class="btn-primary" onclick="showBulkEditModal()">Bulk Actions</button>
+                </div>
+
+                <div class="manage-filters">
+                    <input type="text" placeholder="Search by name..." id="manage-search">
+                    <select id="manage-status">
+                        <option value="all">All Entries</option>
+                        <option value="active">Currently Active</option>
+                        <option value="completed">Completed Sessions</option>
+                        <option value="pending">Pending Review</option>
+                    </select>
+                    <input type="date" id="manage-date">
+                </div>
+
+                <div class="manage-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all"></th>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>Maria Chen</td>
+                                <td>Today</td>
+                                <td>09:00 AM - Present</td>
+                                <td>2h 15m</td>
+                                <td>
+                                    <button class="btn-sm btn-secondary">Edit</button>
+                                    <button class="btn-sm btn-danger">End Session</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td><span class="status-badge completed">Completed</span></td>
+                                <td>Tom Harris</td>
+                                <td>Today</td>
+                                <td>08:30 AM - 12:00 PM</td>
+                                <td>3h 30m</td>
+                                <td>
+                                    <button class="btn-sm btn-secondary">Edit</button>
+                                    <button class="btn-sm btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Time Entry Modal -->
+    <div id="addTimeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Time Entry</h3>
+                <span class="close" onclick="closeModal('addTimeModal')">&times;</span>
+            </div>
+            <form class="time-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entry-person">Person</label>
+                        <select id="entry-person" required>
+                            <option value="">Select person...</option>
+                            <option value="maria-chen">Maria Chen</option>
+                            <option value="tom-harris">Tom Harris</option>
+                            <option value="nina-kumar">Nina Kumar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-date">Date</label>
+                        <input type="date" id="entry-date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entry-start">Start Time</label>
+                        <input type="time" id="entry-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-end">End Time</label>
+                        <input type="time" id="entry-end" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="entry-notes">Notes (Optional)</label>
+                    <textarea id="entry-notes" rows="3" placeholder="Description of work performed..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addTimeModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../src/scripts/time-tracking.js"></script>
+</body>
+</html>
